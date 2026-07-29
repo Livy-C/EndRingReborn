@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "endringreborn",
+  "version": "${version}",
+  "name": "EndRingReborn",
+  "description": "Bring back the removed end ring",
+  "authors": [],
+  "contact": {},
+  "license": "All-Rights-Reserved",
+  "icon": "assets/endringreborn/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-datagen": [
+      "org.yaoshiz.endringreborn.client.EndringRebornDataGenerator"
+    ],
+    "client": [
+      "org.yaoshiz.endringreborn.client.EndringRebornClient"
+    ],
+    "main": [
+      "org.yaoshiz.endringreborn.EndringReborn"
+    ]
+  },
+  "mixins": [
+    "endringreborn.mixins.json",
+    {
+      "config": "endringreborn.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "*"
+  }
+}
